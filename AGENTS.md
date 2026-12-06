@@ -9,8 +9,8 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 
 ## 1. Com'è fatto il sito
 
-- Sito **statico**. Cloudflare pubblica i file della cartella principale così come sono (`wrangler.jsonc`: `assets.directory = "."`). **Non esegue nessun comando di build.**
-- **`.assetsignore`** elenca i file del repository che **non** devono finire sul sito (`*.md`, file che iniziano con il punto, `src/`, `package*.json`, `wrangler.jsonc`, `node_modules`). Se aggiungi un file di lavoro (note, report, script), controlla che sia escluso lì. Se aggiungi una pagina pubblica, controlla che **non** lo sia.
+- Sito **statico**, più un piccolo worker per la pillola. Cloudflare pubblica i file della cartella principale così come sono (`wrangler.jsonc`: `assets.directory = "."`). **Non esegue nessun comando di build.**
+- **`.assetsignore`** elenca i file del repository che **non** devono finire sul sito (`*.md`, file che iniziano con il punto, `src/`, `worker/`, `package*.json`, `wrangler.jsonc`, `node_modules`). Se aggiungi un file di lavoro (note, report, script), controlla che sia escluso lì. Se aggiungi una pagina pubblica, controlla che **non** lo sia.
 - File principali:
   - `index.html`: tutto il sito, con HTML, testi e piccolo JavaScript inline.
   - `privacy.html`: informativa privacy.
@@ -20,8 +20,15 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
   - `assets/logo/`: varianti del logo (vedi `assets/logo/LEGGIMI.md`).
   - `docs/Statuto.pdf`: lo statuto.
 - Il dominio `grottaglieeuromedaps.com` compare in `index.html` (`canonical`, `og:url`, `og:image`). Se cambia, aggiornalo lì.
-- Non ci sono funzioni server, database né servizi esterni. Non aggiungerne senza che il Consiglio Direttivo lo chieda esplicitamente.
-- La "Pillola del giorno" è stata tolta: non reintrodurla senza una richiesta esplicita.
+- **Pillola del giorno**, l'unica parte dinamica:
+  - il riquadro `#pillola` e il suo JavaScript sono in `index.html`;
+  - il server è `worker/index.js`, che risponde solo a `/api/pillola` (`GET` e `POST`) e per tutto il resto serve i file statici;
+  - i dati stanno in Cloudflare KV, binding `PILLOLA` in `wrangler.jsonc`, chiave `corrente`.
+
+  Chiunque può pubblicare una pillola, con nome e testo, e ogni nuova pillola sostituisce la precedente. Non esiste una funzione di cancellazione e non va aggiunta: per togliere una pillola se ne scrive una nuova.
+  - Il paragrafo "Pillola del giorno" in `privacy.html` deve restare coerente con il comportamento reale.
+  - Non togliere né rimettere la pillola senza una richiesta esplicita. Se la togli, segui la regola sulle **Rimozioni**: togli anche `worker/`, `main` e `kv_namespaces` in `wrangler.jsonc`.
+- Non aggiungere altre funzioni server, database o servizi esterni senza che il Consiglio Direttivo lo chieda esplicitamente.
 
 ## 2. Prima di modificare
 
@@ -59,7 +66,7 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 
 1. `npm run build:css` è stato eseguito, se hai toccato HTML o CSS.
 2. `package.json` e `package-lock.json` sono allineati: `npm install` non deve modificare `package-lock.json`.
-3. JavaScript senza errori di sintassi: copia il contenuto di `<script>` in un file `.js` ed esegui `node --check file.js`.
+3. JavaScript senza errori di sintassi: copia il contenuto di `<script>` in un file `.js` ed esegui `node --check file.js`. Fai lo stesso con `node --check worker/index.js`.
 4. Apri `index.html` nel browser, a larghezza da computer **e** da telefono (circa 390 px), e controlla:
    - la parte modificata;
    - il menu da telefono;
