@@ -1,0 +1,11 @@
+{
+  "name": "Grottaglie Città Euromediterranea APS",
+  "short_name": "Grottaglie Euromed",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#14265C",
+  "background_color": "#FAF8F5",
+  "display": "standalone"
+}
