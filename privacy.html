@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informativa privacy | Grottaglie Città Euromediterranea APS</title>
+    <meta name="robots" content="noindex">
+    
+    <!-- Favicon e icone -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#14265C">
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        calce: {
+                            DEFAULT: '#FAF8F5',
+                            dark: '#F2EDE4',
+                            card: '#FFFFFF'
+                        },
+                        terracotta: {
+                            light: '#E07A5F',
+                            DEFAULT: '#B84A27',
+                            dark: '#8F3518'
+                        },
+                        cobalto: {
+                            light: '#3B82F6',
+                            DEFAULT: '#1E3A8A',
+                            dark: '#14265C'
+                        },
+                        ulivo: {
+                            light: '#65A30D',
+                            DEFAULT: '#4D7C0F',
+                            dark: '#365314'
+                        },
+                        ocra: {
+                            DEFAULT: '#D97706',
+                            light: '#FEF3C7'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(30, 58, 138, 0.08)',
+                        'warm': '0 15px 35px -10px rgba(184, 74, 39, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pattern decorativo leggero ispirato alle maioliche e geometrie mediterranee */
+        .bg-maiolica-pattern {
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#1E3A8A 0.75px, transparent 0.75px), radial-gradient(#B84A27 0.75px, #FAF8F5 0.75px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        .bg-maiolica-subtle {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%231E3A8A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Animazioni fluide allo scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Effetto vetro per navbar */
+        .glass-nav {
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .prose-privacy h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.35rem; color: #14265C; margin: 2.25rem 0 .75rem; }
+        .prose-privacy p { line-height: 1.75; color: #44403c; margin-bottom: 1rem; }
+        .prose-privacy a { color: #1E3A8A; text-decoration: underline; text-underline-offset: 2px; }
+    </style>
+</head>
+<body class="bg-calce text-stone-800 font-sans antialiased">
+
+    <header class="border-b border-stone-200/80 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/logo/emblema.svg" alt="" width="219" height="206" class="h-12 w-auto">
+                <span class="flex flex-col">
+                    <span class="font-serif font-bold text-lg text-cobalto leading-tight">Grottaglie Città</span>
+                    <span class="font-serif italic font-semibold text-sm text-terracotta leading-none">Euromediterranea APS</span>
+                </span>
+            </a>
+            <a href="index.html" class="text-sm font-semibold text-cobalto hover:text-terracotta">← Torna al sito</a>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-14 prose-privacy">
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cobalto-dark mb-2">Informativa privacy</h1>
+        <p class="text-sm text-stone-500 mb-10">Ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) • Ultimo aggiornamento: 6 dicembre 2026</p>
+
+        <h2>Titolare del trattamento</h2>
+        <p>Grottaglie Città Euromediterranea APS, Via Mannara n. 8, 74023 Grottaglie (TA), C.F. 90294170734.<br>
+        Email: <a href="mailto:grottaglie.euromedaps@gmail.com">grottaglie.euromedaps@gmail.com</a> • PEC: <a href="mailto:grottaglie.euromedaps@sicurezzapostale.it">grottaglie.euromedaps@sicurezzapostale.it</a></p>
+
+        <h2>Quali dati trattiamo e perché</h2>
+        <p><strong>Richieste di contatto e di adesione.</strong> Il modulo del sito non invia né salva dati: prepara un messaggio che si apre su WhatsApp o nel tuo programma di posta, e sei tu a decidere se inviarlo. Se ci scrivi, trattiamo i dati che ci comunichi (nome, recapiti, contenuto del messaggio) solo per risponderti e, se chiedi di associarti, per gestire la domanda di ammissione.</p>
+        <p><strong>Base giuridica:</strong> esecuzione di misure precontrattuali richieste dall’interessato e gestione del rapporto associativo (art. 6.1.b GDPR); adempimento di obblighi di legge, ad esempio la tenuta del Libro degli Associati (art. 6.1.c).</p>
+
+        <h2>Dati di navigazione e servizi di terze parti</h2>
+        <p>Il sito non usa cookie di profilazione né strumenti di statistica. Per funzionare carica caratteri tipografici e componenti grafici da fornitori esterni (Google Fonts, Cloudflare cdnjs, Tailwind CSS) ed è ospitato su Netlify: questi servizi ricevono l’indirizzo IP del visitatore per consegnare i contenuti. Se scegli di scriverci su WhatsApp, il messaggio è trattato anche da WhatsApp (Meta) secondo la sua informativa.</p>
+
+        <h2>Conservazione</h2>
+        <p>Le richieste di contatto sono conservate per il tempo necessario a dare risposta. I dati dei soci sono conservati per la durata del rapporto associativo e, dopo, per i tempi previsti dalla legge.</p>
+
+        <h2>Comunicazione dei dati</h2>
+        <p>I dati non sono diffusi né ceduti a terzi. Possono essere conosciuti dai componenti del Consiglio Direttivo incaricati di gestire le richieste e comunicati alle autorità solo quando previsto dalla legge.</p>
+
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiedere in qualsiasi momento l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione o l’opposizione al trattamento e la portabilità (artt. 15–22 GDPR), scrivendo agli indirizzi indicati sopra. Hai anche diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
+    </main>
+
+    <footer class="bg-cobalto-dark text-blue-200/80 py-8">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-xs text-center">
+            Grottaglie Città Euromediterranea APS • C.F. 90294170734 • RUNTS rep. n. 184946
+        </div>
+    </footer>
+</body>
+</html>
