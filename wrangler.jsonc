@@ -1,0 +1,9 @@
+// Configurazione Cloudflare Workers del sito (worker "sitoweb").
+// Il sito è statico: Cloudflare pubblica i file della cartella principale,
+// esclusi quelli elencati in .assetsignore.
+{
+  "name": "sitoweb",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." }
+}

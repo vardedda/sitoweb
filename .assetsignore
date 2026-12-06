@@ -1,0 +1,8 @@
+# File del repository da NON pubblicare sul sito (sintassi come .gitignore)
+.*
+*.md
+node_modules
+src
+package.json
+package-lock.json
+wrangler.jsonc

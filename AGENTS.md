@@ -2,13 +2,15 @@
 
 Sito dell'associazione Grottaglie Città Euromediterranea APS.
 Repository: `github.com/vardedda/sitoweb`, ramo `main`.
-Ogni push su `main` viene pubblicato subito da Netlify sul sito vero: **non esiste un ambiente di prova**.
+Sito pubblicato: **https://grottaglieeuromedaps.com**, ospitato su Cloudflare Workers (worker `sitoweb`).
+Ogni push su `main` viene pubblicato subito sul sito vero: **non esiste un ambiente di prova**.
 
 Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la richiesta, fermati e chiedi.
 
 ## 1. Com'è fatto il sito
 
-- Sito **statico**. Netlify pubblica la cartella principale così com'è (`netlify.toml`: `publish = "."`) e **non esegue nessun comando di build**.
+- Sito **statico**. Cloudflare pubblica i file della cartella principale così come sono (`wrangler.jsonc`: `assets.directory = "."`). **Non esegue nessun comando di build.**
+- **`.assetsignore`** elenca i file del repository che **non** devono finire sul sito (`*.md`, file che iniziano con il punto, `src/`, `package*.json`, `wrangler.jsonc`, `node_modules`). Se aggiungi un file di lavoro (note, report, script), controlla che sia escluso lì. Se aggiungi una pagina pubblica, controlla che **non** lo sia.
 - File principali:
   - `index.html`: tutto il sito, con HTML, testi e piccolo JavaScript inline.
   - `privacy.html`: informativa privacy.
@@ -17,15 +19,9 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
   - `assets/fonts/`: caratteri ospitati sul sito.
   - `assets/logo/`: varianti del logo (vedi `assets/logo/LEGGIMI.md`).
   - `docs/Statuto.pdf`: lo statuto.
-- **Pillola del giorno**, l'unica parte dinamica:
-  - il riquadro `#pillola` è in `index.html`;
-  - la funzione Netlify è in `netlify/functions/pillola.mjs` (`GET`/`POST` su `/api/pillola`);
-  - i dati stanno in Netlify Blobs, store `pillola`, chiave `corrente`.
-
-  Chiunque può pubblicare una pillola, con nome e testo, e ogni nuova pillola sostituisce la precedente. Non esiste una funzione di cancellazione e non va aggiunta: per togliere una pillola se ne scrive una nuova.
-  - La funzione dipende da `@netlify/blobs`: se la tocchi, mantieni allineati `package.json` e `package-lock.json`.
-  - Il paragrafo "Pillola del giorno" in `privacy.html` deve restare coerente con il comportamento reale.
-- Non aggiungere altre funzioni Netlify, database o servizi esterni senza che il Consiglio Direttivo lo chieda esplicitamente.
+- Il dominio `grottaglieeuromedaps.com` compare in `index.html` (`canonical`, `og:url`, `og:image`). Se cambia, aggiornalo lì.
+- Non ci sono funzioni server, database né servizi esterni. Non aggiungerne senza che il Consiglio Direttivo lo chieda esplicitamente.
+- La "Pillola del giorno" è stata tolta: non reintrodurla senza una richiesta esplicita.
 
 ## 2. Prima di modificare
 
@@ -51,7 +47,7 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 - **Rimozioni:** se rimuovi una funzione, rimuovi **tutto** ciò che la riguarda:
   - l'HTML;
   - il JavaScript;
-  - i file in `netlify/`;
+  - eventuali file server o di configurazione collegati;
   - le dipendenze in `package.json` **e** in `package-lock.json` (con `npm install`, non a mano);
   - il paragrafo in `privacy.html`;
   - il CSS rigenerato.
@@ -72,23 +68,25 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 
 ## 5. Commit e push
 
+- Raggruppa le modifiche: non fare un push per ogni piccola correzione.
 - Fai commit e push **solo se chi ti dà il compito lo chiede esplicitamente**. Altrimenti lascia le modifiche in locale e riassumile.
 - Usa un solo commit per ogni modifica logica, con un messaggio in italiano che dica cosa cambia. Per esempio: `Aggiorna gli orari nella sezione Contatti`.
 - Aggiungi i file per nome (`git add index.html assets/css/site.css`). **Non** usare `git add -A` alla cieca.
 - **Vietati:** `git push --force`, `git reset --hard` su commit già pubblicati, riscrittura della storia ed eliminazione di rami.
 - Se il push viene rifiutato, esegui `git pull --rebase`, ricontrolla e riprova. Non forzare.
 
-## 6. Dopo il push: controllo su Netlify
+## 6. Dopo il push: controllo su Cloudflare
 
-1. Nel pannello Netlify → **Deploys**, il deploy del tuo commit deve risultare **Published**.
-   - Se risulta **Failed**, leggi il log, correggi e fai un nuovo commit.
+1. Cloudflare → **Workers & Pages → sitoweb → Deployments**: il deploy del tuo commit deve risultare **riuscito**.
+   - Se è fallito, leggi il log della build, correggi e fai un nuovo commit.
    - Il sito vecchio resta online finché un deploy non riesce.
-2. Apri il sito vero in una finestra anonima (o ricarica con Cmd+Shift+R) e verifica la modifica.
-3. Se non hai accesso a Netlify, dillo esplicitamente nel riepilogo invece di dichiarare il lavoro "pubblicato".
+2. Apri https://grottaglieeuromedaps.com in una finestra anonima (o ricarica con Cmd+Shift+R) e verifica la modifica.
+3. Controlla che i file interni **non** siano visibili: per esempio https://grottaglieeuromedaps.com/AGENTS.md deve dare errore 404.
+4. Se non hai accesso a Cloudflare, dillo esplicitamente nel riepilogo invece di dichiarare il lavoro "pubblicato". La verifica del punto 2 si può fare comunque.
 
 ## 7. File da non modificare senza richiesta esplicita
 
-- `netlify.toml`
+- `wrangler.jsonc` e `.assetsignore`
 - `docs/Statuto.pdf`
 - `assets/logo/*`, le favicon e `site.webmanifest`
 - `assets/fonts/*`
@@ -99,4 +97,4 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 Indica:
 - cosa hai cambiato e in quali file;
 - quali verifiche hai fatto davvero e quali no;
-- se hai fatto commit e push, e l'esito del deploy su Netlify.
+- se hai fatto commit e push, e l'esito del deploy su Cloudflare.
