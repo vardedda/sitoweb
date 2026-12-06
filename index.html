@@ -150,21 +150,6 @@
                         </div>
                     </form>
                 </details>
-
-                <!-- Rimozione riservata al Consiglio Direttivo -->
-                <details id="pillola-rimuovi" class="mt-4 hidden">
-                    <summary class="inline-block cursor-pointer text-sm text-grigio underline underline-offset-4 list-none [&::-webkit-details-marker]:hidden">
-                        Rimuovi la pillola (Consiglio Direttivo)
-                    </summary>
-                    <form id="pillola-rimuovi-form" class="mt-3 flex flex-wrap items-end gap-3" novalidate>
-                        <div>
-                            <label for="pillola-chiave" class="block text-sm font-semibold mb-1.5">Parola chiave</label>
-                            <input type="password" id="pillola-chiave" name="chiave" autocomplete="current-password" required class="w-64 max-w-full px-4 py-2.5 rounded-lg bg-calce border border-filo text-base">
-                        </div>
-                        <button type="submit" id="pillola-rimuovi-btn" class="px-5 py-2.5 rounded-lg border border-terracotta-scuro text-terracotta-scuro hover:bg-terracotta-scuro hover:text-white font-semibold transition-colors disabled:opacity-60">Rimuovi</button>
-                        <p id="pillola-rimuovi-esito" class="w-full text-sm text-terracotta-scuro" role="status"></p>
-                    </form>
-                </details>
             </div>
         </section>
 
@@ -567,7 +552,6 @@
 
             function mostra(p) {
                 box.replaceChildren();
-                document.getElementById('pillola-rimuovi').classList.toggle('hidden', !p);
                 if (!p) {
                     const vuoto = document.createElement('p');
                     vuoto.className = 'text-grigio';
@@ -656,36 +640,6 @@
                 } finally {
                     invia.disabled = false;
                     invia.textContent = 'Pubblica';
-                }
-            });
-
-            const rimuoviForm = document.getElementById('pillola-rimuovi-form');
-            const chiave = document.getElementById('pillola-chiave');
-            const rimuoviBtn = document.getElementById('pillola-rimuovi-btn');
-            const rimuoviEsito = document.getElementById('pillola-rimuovi-esito');
-            rimuoviForm.addEventListener('submit', async e => {
-                e.preventDefault();
-                if (!chiave.value) { rimuoviEsito.textContent = 'Inserisci la parola chiave.'; chiave.focus(); return; }
-                rimuoviBtn.disabled = true;
-                rimuoviBtn.textContent = 'Rimozione…';
-                rimuoviEsito.textContent = '';
-                try {
-                    const r = await fetch('/api/pillola', {
-                        method: 'DELETE',
-                        headers: { 'content-type': 'application/json' },
-                        body: JSON.stringify({ chiave: chiave.value }),
-                    });
-                    const d = await r.json().catch(() => ({}));
-                    if (!r.ok) throw new Error(d.errore || 'Rimozione non riuscita. Riprova più tardi.');
-                    rimuoviForm.reset();
-                    document.getElementById('pillola-rimuovi').open = false;
-                    mostra(null);
-                    showToast('Pillola rimossa');
-                } catch (err) {
-                    rimuoviEsito.textContent = err.message;
-                } finally {
-                    rimuoviBtn.disabled = false;
-                    rimuoviBtn.textContent = 'Rimuovi';
                 }
             });
         })();

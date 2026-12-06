@@ -1,7 +1,6 @@
 // Pillola del giorno: una sola pillola pubblica (nome + testo).
-// GET    /api/pillola -> la pillola corrente, o null
-// POST   /api/pillola -> pubblica una nuova pillola, che sostituisce la precedente
-// DELETE /api/pillola -> rimuove la pillola; richiede la parola chiave PILLOLA_CHIAVE (variabile d'ambiente su Netlify)
+// GET  /api/pillola -> la pillola corrente, o null
+// POST /api/pillola -> pubblica una nuova pillola, che sostituisce la precedente
 // Dati in Netlify Blobs (store "pillola", chiave "corrente"). Nessun indirizzo IP salvato.
 import { getStore } from "@netlify/blobs";
 
@@ -44,7 +43,7 @@ export function valida(dati, adesso, ultima) {
     return { pillola: { nome, testo, data: new Date(adesso).toISOString() } };
 }
 
-export async function gestisci(req, store, adesso = Date.now(), { chiave = process.env.PILLOLA_CHIAVE, attesaErrore = 1500 } = {}) {
+export async function gestisci(req, store, adesso = Date.now()) {
     if (req.method === "GET") {
         const pillola = await store.get(CHIAVE, { type: "json" });
         return json(200, { pillola: pillola ?? null });
@@ -60,27 +59,7 @@ export async function gestisci(req, store, adesso = Date.now(), { chiave = proce
         await store.setJSON(CHIAVE, esito.pillola);
         return json(201, { pillola: esito.pillola });
     }
-    if (req.method === "DELETE") {
-        // Cancellazione riservata al Consiglio: parola chiave nella variabile d'ambiente PILLOLA_CHIAVE
-        if (!chiave) return json(503, { errore: "Cancellazione non configurata sul sito." });
-        let dati;
-        try { dati = await req.json(); } catch { dati = {}; }
-        if (!stessaChiave(String(dati.chiave ?? ""), chiave)) {
-            await new Promise(r => setTimeout(r, attesaErrore)); // rallenta i tentativi a caso
-            return json(403, { errore: "Parola chiave errata." });
-        }
-        await store.delete(CHIAVE);
-        return json(200, { pillola: null });
-    }
     return json(405, { errore: "Metodo non consentito." });
-}
-
-// Confronto a tempo costante (non rivela quanti caratteri sono giusti)
-function stessaChiave(a, b) {
-    const ea = new TextEncoder().encode(a), eb = new TextEncoder().encode(b);
-    let diff = ea.length ^ eb.length;
-    for (let i = 0; i < Math.max(ea.length, eb.length); i++) diff |= (ea[i] ?? 0) ^ (eb[i] ?? 0);
-    return diff === 0;
 }
 
 export default async (req) => {
