@@ -1,0 +1,13 @@
+{
+  "name": "grottaglie-euromed-sito",
+  "private": true,
+  "description": "Genera il CSS del sito. Il sito pubblicato è statico: assets/css/site.css va rigenerato e incluso nel commit dopo ogni modifica.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

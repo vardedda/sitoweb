@@ -1,750 +1,471 @@
 <!DOCTYPE html>
-<html lang="it" class="scroll-smooth">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grottaglie Città Euromediterranea APS | Dialogo, Cultura e Cooperazione nel Mediterraneo</title>
     <meta name="description" content="Associazione di Promozione Sociale (D.Lgs. 117/2017) iscritta al RUNTS Rep. n. 184946, aderente a RIDE APS (Fondazione Anna Lindh). Ponte civico e culturale tra Grottaglie e il Mediterraneo.">
-    
+
     <!-- Favicon e icone -->
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#14265C">
+    <meta name="theme-color" content="#0B2F55">
 
     <!-- Anteprima social (Open Graph) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Grottaglie Città Euromediterranea APS">
-    <meta property="og:description" content="Dialogo, Cultura e Cooperazione nel Mediterraneo.">
+    <meta property="og:description" content="Dialogo, cultura e cooperazione nel Mediterraneo.">
     <meta property="og:image" content="assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome per icone -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        calce: {
-                            DEFAULT: '#FAF8F5',
-                            dark: '#F2EDE4',
-                            card: '#FFFFFF'
-                        },
-                        terracotta: {
-                            light: '#E07A5F',
-                            DEFAULT: '#B84A27',
-                            dark: '#8F3518'
-                        },
-                        cobalto: {
-                            light: '#3B82F6',
-                            DEFAULT: '#1E3A8A',
-                            dark: '#14265C'
-                        },
-                        ulivo: {
-                            light: '#65A30D',
-                            DEFAULT: '#4D7C0F',
-                            dark: '#365314'
-                        },
-                        ocra: {
-                            DEFAULT: '#D97706',
-                            light: '#FEF3C7'
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(30, 58, 138, 0.08)',
-                        'warm': '0 15px 35px -10px rgba(184, 74, 39, 0.14)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Pattern decorativo leggero ispirato alle maioliche e geometrie mediterranee */
-        .bg-maiolica-pattern {
-            background-color: #FAF8F5;
-            background-image: radial-gradient(#1E3A8A 0.75px, transparent 0.75px), radial-gradient(#B84A27 0.75px, #FAF8F5 0.75px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
-        }
-
-        .bg-maiolica-subtle {
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%231E3A8A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        /* Animazioni fluide allo scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Effetto vetro per navbar */
-        .glass-nav {
-            background: rgba(250, 248, 245, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-    </style>
+    <!-- Caratteri e stile, tutto ospitato sul sito (sorgente: src/site.css) -->
+    <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body class="bg-calce text-stone-800 font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+<body class="bg-calce text-inchiostro font-sans antialiased overflow-x-hidden">
 
-    <!-- Header / Navigazione Principale -->
-    <header id="navbar" class="sticky top-0 z-50 glass-nav border-b border-stone-200/80 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Icone usate nella pagina -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+        <symbol id="onda" viewBox="0 0 80 16">
+            <path d="M3 10c6-6.5 11.5-6.5 17.5 0s11.5 6.5 17.5 0 11.5-6.5 17.5 0 11.5 6.5 17.5 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-chiudi" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Logo WhatsApp: Font Awesome Free, CC BY 4.0 -->
+        <symbol id="i-whatsapp" viewBox="0 0 448 512">
+            <path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-calce/95 backdrop-blur border-b border-filo">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo & Brand -->
-                <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
-                    <div class="w-14 h-14 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
-                        <img src="assets/logo/emblema.svg" alt="" width="219" height="206" class="h-14 w-auto object-contain">
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg sm:text-xl text-cobalto leading-tight">Grottaglie Città</span>
-                        <span class="font-serif italic font-semibold text-sm sm:text-base text-terracotta leading-none">Euromediterranea APS</span>
-                    </div>
+                <a href="#home" class="flex items-center gap-3">
+                    <img src="assets/logo/emblema.svg" alt="" width="219" height="206" class="h-12 w-auto">
+                    <span class="flex flex-col">
+                        <span class="font-serif font-bold text-lg sm:text-xl text-mare leading-tight">Grottaglie Città</span>
+                        <span class="font-serif italic font-semibold text-sm sm:text-base text-terracotta-scuro leading-none">Euromediterranea APS</span>
+                    </span>
                 </a>
 
-                <!-- Menu Desktop -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700">
-                    <a href="#visione" class="hover:text-terracotta transition-colors py-2">Chi siamo</a>
-                    <a href="#pilastri" class="hover:text-terracotta transition-colors py-2">Sezioni operative</a>
-                    <a href="#progetti" class="hover:text-terracotta transition-colors py-2">Aggiornamenti</a>
-                    <a href="#dove-siamo" class="hover:text-terracotta transition-colors py-2">Contatti</a>
+                <nav aria-label="Principale" class="hidden lg:flex items-center gap-8 text-[15px] font-medium">
+                    <a href="#visione" class="hover:text-mare">Chi siamo</a>
+                    <a href="#pilastri" class="hover:text-mare">Sezioni operative</a>
+                    <a href="#progetti" class="hover:text-mare">Aggiornamenti</a>
+                    <a href="#dove-siamo" class="hover:text-mare">Contatti</a>
+                    <a href="#partecipa" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-scuro text-white font-semibold transition-colors">Diventa socio</a>
                 </nav>
 
-                <!-- CTA Desktop -->
-                <a href="#partecipa" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm shadow-warm transition-all">
-                    <span>Diventa socio</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-
-                <!-- Bottone Hamburger Mobile -->
-                <button id="mobile-menu-btn" aria-label="Apri menu di navigazione" class="lg:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-200/60 focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden -mr-2 p-3 rounded-lg hover:bg-calce-dark">
+                    <svg class="w-6 h-6 icona-apri" aria-hidden="true"><use href="#i-menu"/></svg>
+                    <svg class="w-6 h-6 icona-chiudi hidden" aria-hidden="true"><use href="#i-chiudi"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-calce border-t border-stone-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-            <a href="#visione" class="mobile-link block px-4 py-3 rounded-xl font-medium text-stone-800 hover:bg-stone-200/50 hover:text-terracotta">Chi siamo</a>
-            <a href="#pilastri" class="mobile-link block px-4 py-3 rounded-xl font-medium text-stone-800 hover:bg-stone-200/50 hover:text-terracotta">Sezioni operative</a>
-            <a href="#progetti" class="mobile-link block px-4 py-3 rounded-xl font-medium text-stone-800 hover:bg-stone-200/50 hover:text-terracotta">Aggiornamenti</a>
-            <a href="#dove-siamo" class="mobile-link block px-4 py-3 rounded-xl font-medium text-stone-800 hover:bg-stone-200/50 hover:text-terracotta">Contatti</a>
-            <a href="#partecipa" class="mobile-link flex items-center justify-center gap-2 mt-3 px-4 py-3 rounded-xl bg-terracotta text-white font-semibold text-sm">
-                <span>Diventa socio</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
+        <nav id="mobile-menu" aria-label="Principale" class="hidden lg:hidden border-t border-filo bg-calce px-5 pt-2 pb-5">
+            <a href="#visione" class="mobile-link block py-3 font-medium border-b border-filo">Chi siamo</a>
+            <a href="#pilastri" class="mobile-link block py-3 font-medium border-b border-filo">Sezioni operative</a>
+            <a href="#progetti" class="mobile-link block py-3 font-medium border-b border-filo">Aggiornamenti</a>
+            <a href="#dove-siamo" class="mobile-link block py-3 font-medium">Contatti</a>
+            <a href="#partecipa" class="mobile-link mt-3 block text-center px-4 py-3 rounded-lg bg-terracotta text-white font-semibold">Diventa socio</a>
+        </nav>
     </header>
 
-    <!-- 1. HERO -->
-    <section id="home" class="relative overflow-hidden bg-maiolica-subtle pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-stone-200/70">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-cobalto/10 blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <main>
+        <!-- 1. HERO -->
+        <section id="home" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 lg:pt-24 lg:pb-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cobalto-dark leading-[1.12] tracking-tight">
-                        Grottaglie Città <span class="text-terracotta italic font-semibold">Euromediterranea APS</span>
+                <div class="lg:col-span-7">
+                    <h1 class="font-serif text-[2.6rem] leading-[1.08] sm:text-6xl xl:text-7xl font-bold text-mare tracking-tight">
+                        Grottaglie Città <span class="block italic font-semibold text-terracotta-scuro">Euromediterranea</span>
                     </h1>
-
-                    <p class="font-serif text-xl sm:text-2xl text-stone-700 italic leading-relaxed border-l-4 border-terracotta pl-4 sm:pl-6 text-left max-w-2xl mx-auto lg:mx-0">
+                    <p class="mt-6 font-serif italic text-2xl sm:text-3xl">
                         Dialogo, cultura e cooperazione nel Mediterraneo.
                     </p>
-
-                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Un ponte tra la Città delle Ceramiche e i popoli che si affacciano sul Mediterraneo.
+                    <p class="mt-5 text-lg text-grigio leading-relaxed max-w-xl">
+                        Associazione di Promozione Sociale: un ponte tra la Città delle Ceramiche e i popoli che si affacciano sul Mediterraneo.
                     </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#pilastri" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cobalto hover:bg-cobalto-dark text-white font-semibold text-base shadow-soft transition-all">
-                            <span>Le sezioni operative</span>
-                            <i class="fa-solid fa-compass"></i>
+                    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                        <a href="#partecipa" class="inline-flex items-center px-7 py-4 rounded-lg bg-terracotta hover:bg-terracotta-scuro text-white font-semibold text-lg transition-colors">
+                            Diventa socio
                         </a>
-                        <a href="#partecipa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-base shadow-warm transition-all">
-                            <span>Diventa socio</span>
-                            <i class="fa-solid fa-hands-holding-circle"></i>
+                        <a href="#pilastri" class="font-semibold text-mare underline underline-offset-4 decoration-2 decoration-mare/30 hover:decoration-mare">
+                            Le sezioni operative
                         </a>
                     </div>
                 </div>
-
-                <!-- Logo -->
-                <div class="lg:col-span-5">
-                    <figure class="mx-auto max-w-md bg-white rounded-3xl px-8 py-10 sm:px-12 sm:py-12 shadow-soft border border-stone-200/80 flex flex-col items-center">
-                        <img src="assets/logo/emblema.svg" alt="Emblema dell'Associazione: anfora, ulivo, sole e mare" width="219" height="206" class="w-full max-w-[280px] sm:max-w-[320px] h-auto" fetchpriority="high">
-                        <figcaption class="mt-6 text-center font-serif italic font-bold text-sm text-cobalto">Anfora, ulivo, sole e mare</figcaption>
-                    </figure>
+                <div class="lg:col-span-5 hidden sm:block">
+                    <img src="assets/logo/emblema.svg" alt="" width="219" height="206" class="w-full max-w-[360px] lg:max-w-none mx-auto h-auto" fetchpriority="high">
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 2. CHI SIAMO -->
-    <section id="visione" class="py-20 lg:py-28 bg-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cobalto-dark mb-12 text-center reveal">
-                Chi siamo
-            </h2>
+        <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                <!-- Identità e finalità -->
-                <div class="lg:col-span-7 space-y-6 text-stone-700 text-base sm:text-lg leading-relaxed reveal">
-                    <p>
-                        Siamo un’Associazione di Promozione Sociale <strong>apartitica, aconfessionale e senza fini di lucro</strong>. Valorizziamo il patrimonio storico, paesaggistico, artigianale e agroalimentare di Grottaglie, a partire dalla <strong>tradizione ceramica</strong> e dal suo Quartiere, e costruiamo partnership con i Paesi del Mediterraneo.
-                    </p>
-                    <p>
-                        Promuoviamo la <strong>cittadinanza attiva</strong>, le politiche giovanili, l’inclusione sociale, la parità di genere e il contrasto agli stereotipi, il rispetto dei diritti umani e la <strong>diplomazia dal basso</strong>.
-                    </p>
-                    <p>
-                        Aderiamo alla <strong>Rete Italiana Dialogo Euro-Mediterraneo (RIDE APS)</strong>, capofila in Italia della <strong>Fondazione Anna Lindh</strong>.
-                    </p>
-
-                    <blockquote class="border-l-4 border-terracotta pl-5 sm:pl-6 py-1">
-                        <p class="font-serif text-lg sm:text-xl italic text-cobalto-dark leading-relaxed">
+        <!-- 2. CHI SIAMO -->
+        <section id="visione" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <div class="lg:col-span-7">
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-mare mb-8">Chi siamo</h2>
+                    <div class="space-y-5 text-lg leading-relaxed">
+                        <p>
+                            Siamo un’Associazione di Promozione Sociale apartitica, aconfessionale e senza fini di lucro. Valorizziamo il patrimonio storico, paesaggistico, artigianale e agroalimentare di Grottaglie, a partire dalla tradizione ceramica e dal suo Quartiere, e costruiamo partnership con i Paesi del Mediterraneo.
+                        </p>
+                        <p>
+                            Promuoviamo la cittadinanza attiva, le politiche giovanili, l’inclusione sociale, la parità di genere e il contrasto agli stereotipi, il rispetto dei diritti umani e la diplomazia dal basso.
+                        </p>
+                        <p>
+                            Aderiamo alla Rete Italiana Dialogo Euro-Mediterraneo (RIDE APS), capofila in Italia della Fondazione Anna Lindh.
+                        </p>
+                    </div>
+                    <blockquote class="mt-10 border-l-4 border-terracotta pl-6">
+                        <p class="font-serif text-xl sm:text-2xl italic text-mare leading-relaxed">
                             «…valori ispirati alla Costituzione Italiana, alla Dichiarazione Universale dei Diritti Umani del 1948 e ai principi promossi dall’Unione per il Mediterraneo (UpM).»
                         </p>
-                        <footer class="mt-2 text-sm text-stone-500">Statuto, art. 1</footer>
+                        <footer class="mt-2 text-sm text-grigio">Statuto, art. 1</footer>
                     </blockquote>
                 </div>
 
-                <!-- Consiglio Direttivo -->
-                <div class="lg:col-span-5 reveal">
-                    <div class="bg-calce rounded-3xl p-6 sm:p-7 border border-stone-200/80 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="font-serif font-bold text-xl text-cobalto-dark flex items-center gap-2.5">
-                                <i class="fa-solid fa-users-gear text-terracotta"></i>
-                                <span>Consiglio Direttivo</span>
-                            </h3>
-                            <span class="px-3 py-1 rounded-full bg-ulivo/15 text-ulivo-dark text-xs font-bold">2026–2029</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                            <div class="p-3 rounded-2xl bg-white border border-stone-200/80">
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-terracotta">Presidente</span>
-                                <span class="font-bold text-cobalto-dark">Francesco Annicchiarico</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-white border border-stone-200/80">
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-cobalto">Vicepresidente</span>
-                                <span class="font-bold text-stone-800">Ciro Anna Arcadio</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-white border border-stone-200/80">
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-ulivo-dark">Segretario</span>
-                                <span class="font-bold text-stone-800">Pasquale Brancone</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-white border border-stone-200/80">
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-ocra">Tesoriere</span>
-                                <span class="font-bold text-stone-800">Donato Catalano</span>
-                            </div>
-                            <div class="sm:col-span-2 p-3.5 rounded-2xl bg-white border border-stone-200/80">
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Consiglieri</span>
-                                <span class="font-semibold text-stone-800">Eliseo Francescone • Salvatore Luccarelli • Lucia Patronelli • Salvatore Patronelli • Ciro Cordella</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. LE 6 SEZIONI OPERATIVE -->
-    <section id="pilastri" class="py-20 lg:py-28 bg-calce border-y border-stone-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cobalto-dark mb-5">
-                    Le 6 sezioni operative
-                </h2>
-                <p class="text-base sm:text-lg text-stone-600">
-                    I gruppi di lavoro tematici in cui soci ed enti collaborano sul territorio.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Sezione 1 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-cobalto/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-cobalto/10 text-cobalto group-hover:bg-cobalto group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <i class="fa-solid fa-landmark"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Patrimonio Storico, Artistico e Archeologico
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Tutela e promozione di beni monumentali e chiese rupestri; mostre e residenze incrociate per artisti del Mediterraneo; studi sulle radici culturali comuni tra Puglia e culture mediterranee.
-                    </p>
-                </article>
-
-                <!-- Sezione 2 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-terracotta/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-terracotta/10 text-terracotta group-hover:bg-terracotta group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 3h6"/>
-                            <path d="M10 3v3c-2.5 1.5-4 4.5-4 8 0 4 2 7 6 7s6-3 6-7c0-3.5-1.5-6.5-4-8V3"/>
-                            <path d="M6.5 13h11"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Artigianato, Ceramica e Design
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Promozione del Quartiere delle Ceramiche e ricandidatura a Patrimonio Immateriale UNESCO; salvaguardia degli antichi mestieri, residenze per designer e corsi di ceramica per l’inclusione di fasce vulnerabili e migranti.
-                    </p>
-                </article>
-
-                <!-- Sezione 3 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-ulivo/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-ulivo/10 text-ulivo-dark group-hover:bg-ulivo group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <i class="fa-solid fa-leaf"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Paesaggio, Urbanistica e Sostenibilità
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Studio e tutela dell’architettura rurale (muretti a secco, masserie, frantoi ipogei) e dei siti rupestri; difesa del verde pubblico, urbanistica partecipata, arte pubblica nel centro storico e transizione ecologica.
-                    </p>
-                </article>
-
-                <!-- Sezione 4 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-ocra/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-ocra/10 text-ocra group-hover:bg-ocra group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <i class="fa-solid fa-wheat-awn"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Agricoltura, Enogastronomia e Dieta Mediterranea
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Valorizzazione delle produzioni tipiche locali (uva, olio, vino) abbinate alla ceramica d’uso alimentare; diffusione della Dieta Mediterranea come modello sostenibile, turismo rurale e Gruppi di Acquisto Solidale.
-                    </p>
-                </article>
-
-                <!-- Sezione 5 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-cobalto/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-cobalto/10 text-cobalto group-hover:bg-cobalto group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <i class="fa-solid fa-people-arrows"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Dialogo Interculturale e Giovani
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Monitoraggio e gestione di scambi giovanili (Erasmus+ e Corpo Europeo di Solidarietà), progetti nelle scuole, hub per reti su pace, diritti umani e dialogo interreligioso, laboratori multimediali sulle migrazioni.
-                    </p>
-                </article>
-
-                <!-- Sezione 6 -->
-                <article class="group bg-white rounded-3xl p-7 shadow-soft border border-stone-200/80 hover:border-terracotta/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-terracotta/10 text-terracotta group-hover:bg-terracotta group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
-                        <i class="fa-solid fa-heart-pulse"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-3">
-                        Salute e Benessere nel Mediterraneo
-                    </h3>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Divulgazione scientifica sui benefici della Dieta Mediterranea; giornate di screening gratuito e corsi BLSD; sportelli di orientamento sociosanitario per migranti e fasce deboli; prevenzione per ceramisti e agricoltori.
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. AGGIORNAMENTI -->
-    <section id="progetti" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cobalto-dark mb-12 reveal">
-                Aggiornamenti
-            </h2>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <article class="bg-calce rounded-3xl p-7 sm:p-8 border border-stone-200/80 reveal">
-                    <p class="text-xs font-semibold text-stone-500 mb-3">25 ottobre 2026</p>
-                    <h3 class="font-serif text-2xl font-bold text-cobalto-dark mb-3">Nasce l’Associazione</h3>
-                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-                        Assemblea costituente all’Antico Convento dei Cappuccini con 23 soci fondatori.
-                    </p>
-                </article>
-
-                <!-- Card 2 -->
-                <article class="bg-calce rounded-3xl p-7 sm:p-8 border border-stone-200/80 reveal">
-                    <p class="text-xs font-semibold text-stone-500 mb-3">Novembre 2026</p>
-                    <h3 class="font-serif text-2xl font-bold text-cobalto-dark mb-3">Al via le sezioni operative</h3>
-                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-                        I sei gruppi di lavoro iniziano le attività sul territorio.
-                    </p>
-                </article>
-
-                <!-- Card 3 -->
-                <article class="bg-calce rounded-3xl p-7 sm:p-8 border border-stone-200/80 reveal">
-                    <p class="text-xs font-semibold text-ulivo-dark mb-3">In corso</p>
-                    <h3 class="font-serif text-2xl font-bold text-cobalto-dark mb-3">Adesioni aperte</h3>
-                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-                        Cittadini ed enti possono chiedere di associarsi.
-                        <a href="#partecipa" class="font-semibold text-cobalto hover:text-terracotta whitespace-nowrap">Come aderire →</a>
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. PARTECIPA -->
-    <section id="partecipa" class="py-20 lg:py-28 bg-cobalto-dark text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FCD34D 1px, transparent 1px); background-size: 28px 28px;"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Invito -->
-                <div class="lg:col-span-5 space-y-6 reveal">
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-                        Diventa socio
-                    </h2>
-                    <p class="text-blue-100/90 text-base sm:text-lg leading-relaxed">
-                        Possono aderire tutti i cittadini (i minorenni con la firma di un genitore) e gli enti senza scopo di lucro.
-                    </p>
-                    <ol class="space-y-3 text-blue-100/90">
-                        <li class="flex items-start gap-3">
-                            <span class="w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-sm font-bold">1</span>
-                            <span>Invia la richiesta con il modulo.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-sm font-bold">2</span>
-                            <span>Il Consiglio Direttivo risponde entro 60 giorni.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-sm font-bold">3</span>
-                            <span>Dopo l’ammissione versi la quota annuale.</span>
-                        </li>
-                    </ol>
-                    <p class="text-sm text-blue-200/80">
-                        Sei un ente e vuoi proporre una collaborazione? Usa lo stesso modulo.
-                    </p>
-                </div>
-
-                <!-- Modulo WhatsApp / Email -->
-                <div class="lg:col-span-7 reveal">
-                    <div class="bg-calce text-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/20 space-y-6">
-                        <div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cobalto-dark mb-2">
-                                Invia la tua richiesta
-                            </h3>
-                            <p class="text-sm sm:text-base text-stone-600">
-                                Il messaggio si apre già compilato su WhatsApp o nella tua email.
-                            </p>
-                        </div>
-
-                        <div class="space-y-5">
-                            <!-- Tipo di richiesta -->
-                            <fieldset>
-                                <legend class="block text-sm font-bold text-stone-700 mb-2.5">Tipo di richiesta</legend>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="contributo" value="Domanda di ammissione come socio" class="peer sr-only" checked>
-                                        <div class="p-3.5 rounded-2xl border-2 border-stone-200 bg-white peer-checked:border-terracotta peer-checked:bg-terracotta/5 transition-all flex items-center gap-3">
-                                            <i class="fa-solid fa-user-check text-terracotta text-lg"></i>
-                                            <span class="text-sm font-semibold text-stone-800">Diventare socio</span>
-                                        </div>
-                                    </label>
-
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="contributo" value="Disponibilità come volontario" class="peer sr-only">
-                                        <div class="p-3.5 rounded-2xl border-2 border-stone-200 bg-white peer-checked:border-cobalto peer-checked:bg-cobalto/5 transition-all flex items-center gap-3">
-                                            <i class="fa-solid fa-hands-helping text-cobalto text-lg"></i>
-                                            <span class="text-sm font-semibold text-stone-800">Fare volontariato</span>
-                                        </div>
-                                    </label>
-
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="contributo" value="Richiesta di informazioni" class="peer sr-only">
-                                        <div class="p-3.5 rounded-2xl border-2 border-stone-200 bg-white peer-checked:border-ulivo peer-checked:bg-ulivo/5 transition-all flex items-center gap-3">
-                                            <i class="fa-solid fa-circle-info text-ulivo-dark text-lg"></i>
-                                            <span class="text-sm font-semibold text-stone-800">Informazioni</span>
-                                        </div>
-                                    </label>
-
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="contributo" value="Collaborazione tra enti" class="peer sr-only">
-                                        <div class="p-3.5 rounded-2xl border-2 border-stone-200 bg-white peer-checked:border-ocra peer-checked:bg-ocra/5 transition-all flex items-center gap-3">
-                                            <i class="fa-solid fa-handshake text-ocra text-lg"></i>
-                                            <span class="text-sm font-semibold text-stone-800">Collaborazione tra enti</span>
-                                        </div>
-                                    </label>
-                                </div>
-                            </fieldset>
-
-                            <!-- Sezioni Operative (max 2) -->
-                            <fieldset>
-                                <legend class="block text-sm font-bold text-stone-700 mb-2">Sezioni di interesse <span class="font-normal text-stone-500">(fino a 2, facoltativo)</span></legend>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Patrimonio Storico, Artistico e Archeologico" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Patrimonio Storico, Artistico e Archeologico</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Artigianato, Ceramica e Design" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Artigianato, Ceramica e Design</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Paesaggio, Urbanistica e Sostenibilità" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Paesaggio, Urbanistica e Sostenibilità</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Agricoltura, Enogastronomia e Dieta Mediterranea" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Agricoltura, Enogastronomia e Dieta Mediterranea</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Dialogo Interculturale e Giovani" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Dialogo Interculturale e Giovani</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer hover:border-cobalto/40">
-                                        <input type="checkbox" name="sezione" value="Salute e Benessere nel Mediterraneo" class="sezione-checkbox rounded text-cobalto focus:ring-cobalto">
-                                        <span>Salute e Benessere nel Mediterraneo</span>
-                                    </label>
-                                </div>
-                            </fieldset>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="nome" class="block text-sm font-bold text-stone-700 mb-1.5">Nome e cognome (o ente)</label>
-                                    <input type="text" id="nome" name="nome" placeholder="Es. Giulia Rossi" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 outline-none transition-all text-sm">
-                                </div>
-                                <div>
-                                    <label for="contatto" class="block text-sm font-bold text-stone-700 mb-1.5">Recapito <span class="font-normal text-stone-500">(facoltativo)</span></label>
-                                    <input type="text" id="contatto" name="contatto" placeholder="Telefono o email" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 outline-none transition-all text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="messaggio" class="block text-sm font-bold text-stone-700 mb-1.5">Messaggio</label>
-                                <textarea id="messaggio" name="messaggio" rows="3" placeholder="Scrivi qui la tua richiesta" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 focus:border-cobalto focus:ring-2 focus:ring-cobalto/20 outline-none transition-all text-sm"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                <button type="button" id="whatsapp-submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-ulivo hover:bg-ulivo-dark text-white font-bold text-sm sm:text-base shadow-sm transition-all">
-                                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                                    <span>Invia su WhatsApp</span>
-                                </button>
-                                <button type="button" id="email-submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-cobalto hover:bg-cobalto-dark text-white font-bold text-sm sm:text-base shadow-soft transition-all">
-                                    <i class="fa-solid fa-envelope text-lg"></i>
-                                    <span>Invia via email</span>
-                                </button>
-                            </div>
-
-                            <p class="text-xs text-stone-500">
-                                I dati che invii sono usati solo per rispondere alla tua richiesta. <a href="privacy.html" class="underline hover:text-cobalto">Informativa privacy</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. CONTATTI E TRASPARENZA -->
-    <section id="dove-siamo" class="py-20 lg:py-24 bg-calce">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cobalto-dark mb-12 text-center reveal">
-                Contatti e trasparenza
-            </h2>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                <!-- Contatti -->
-                <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-stone-200/80 space-y-3 reveal">
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-2">Contatti</h3>
-
-                    <div class="flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <i class="fa-solid fa-location-dot text-terracotta w-5 text-center shrink-0"></i>
-                            <div class="min-w-0">
-                                <span class="block text-[11px] uppercase tracking-wider text-stone-500 font-semibold">Sede legale</span>
-                                <span class="text-sm sm:text-base font-semibold text-stone-800">Via Mannara n. 8, 74023 Grottaglie (TA)</span>
-                            </div>
-                        </div>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Via+Mannara+8+74023+Grottaglie+TA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cobalto hover:text-terracotta px-2.5 py-1 rounded-lg bg-white border border-stone-200 transition-colors shrink-0">
-                            Mappa
-                        </a>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <i class="fa-solid fa-phone text-cobalto w-5 text-center shrink-0"></i>
-                            <div class="min-w-0">
-                                <span class="block text-[11px] uppercase tracking-wider text-stone-500 font-semibold">Telefono e WhatsApp</span>
-                                <a href="tel:+393522770187" class="text-sm sm:text-base font-semibold text-stone-800 hover:text-cobalto">+39 352 2770187</a>
-                            </div>
-                        </div>
-                        <a href="https://wa.me/393522770187" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-ulivo-dark hover:text-terracotta px-2.5 py-1 rounded-lg bg-white border border-stone-200 transition-colors shrink-0">
-                            <i class="fa-brands fa-whatsapp"></i> Chat
-                        </a>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <i class="fa-solid fa-envelope text-terracotta w-5 text-center shrink-0"></i>
-                            <div class="min-w-0">
-                                <span class="block text-[11px] uppercase tracking-wider text-stone-500 font-semibold">Email</span>
-                                <a href="mailto:grottaglie.euromedaps@gmail.com" class="text-sm font-semibold text-stone-800 hover:text-cobalto break-all">grottaglie.euromedaps@gmail.com</a>
-                            </div>
-                        </div>
-                        <button onclick="copyToClipboard('grottaglie.euromedaps@gmail.com', 'Indirizzo email copiato!')" class="text-xs font-bold text-cobalto hover:text-terracotta px-2.5 py-1 rounded-lg bg-white border border-stone-200 transition-colors shrink-0">
-                            Copia
-                        </button>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <i class="fa-solid fa-shield-halved text-ulivo-dark w-5 text-center shrink-0"></i>
-                            <div class="min-w-0">
-                                <span class="block text-[11px] uppercase tracking-wider text-stone-500 font-semibold">PEC</span>
-                                <a href="mailto:grottaglie.euromedaps@sicurezzapostale.it" class="text-sm font-semibold text-stone-800 hover:text-cobalto break-all">grottaglie.euromedaps@sicurezzapostale.it</a>
-                            </div>
-                        </div>
-                        <button onclick="copyToClipboard('grottaglie.euromedaps@sicurezzapostale.it', 'Indirizzo PEC copiato!')" class="text-xs font-bold text-cobalto hover:text-terracotta px-2.5 py-1 rounded-lg bg-white border border-stone-200 transition-colors shrink-0">
-                            Copia
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Trasparenza -->
-                <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-stone-200/80 reveal">
-                    <h3 class="font-serif text-xl font-bold text-cobalto-dark mb-5">Trasparenza</h3>
-
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                            <dt class="text-xs text-stone-500 font-medium mb-1">Qualifica</dt>
-                            <dd class="font-semibold text-stone-800">APS – Ente del Terzo Settore (D.Lgs. 117/2017)</dd>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-calce border border-stone-200/70 flex items-center justify-between gap-2">
-                            <div>
-                                <dt class="text-xs text-stone-500 font-medium mb-1">Codice fiscale</dt>
-                                <dd class="font-bold text-stone-800 font-mono">90294170734</dd>
-                            </div>
-                            <button onclick="copyToClipboard('90294170734', 'Codice fiscale copiato!')" class="text-xs font-bold text-cobalto hover:text-terracotta px-2.5 py-1 rounded-lg bg-white border border-stone-200 transition-colors">
-                                Copia
-                            </button>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                            <dt class="text-xs text-stone-500 font-medium mb-1">Iscrizione RUNTS</dt>
-                            <dd class="font-semibold text-stone-800">Sezione APS, rep. n. 184946 (30 ottobre 2026)</dd>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-calce border border-stone-200/70">
-                            <dt class="text-xs text-stone-500 font-medium mb-1">Registrazione atto costitutivo</dt>
-                            <dd class="font-semibold text-stone-800">Agenzia delle Entrate di Taranto, 3 novembre 2026, serie 3 n. 1160</dd>
+                <div class="lg:col-span-5">
+                    <h3 class="font-serif text-2xl font-bold text-mare">Consiglio Direttivo</h3>
+                    <p class="text-sm text-grigio mt-1">Mandato 2026–2029</p>
+                    <dl class="mt-5 divide-y divide-filo border-y border-filo">
+                        <div class="py-3.5 flex justify-between gap-4"><dt class="text-grigio">Presidente</dt><dd class="font-semibold text-right">Francesco Annicchiarico</dd></div>
+                        <div class="py-3.5 flex justify-between gap-4"><dt class="text-grigio">Vicepresidente</dt><dd class="font-semibold text-right">Ciro Anna Arcadio</dd></div>
+                        <div class="py-3.5 flex justify-between gap-4"><dt class="text-grigio">Segretario</dt><dd class="font-semibold text-right">Pasquale Brancone</dd></div>
+                        <div class="py-3.5 flex justify-between gap-4"><dt class="text-grigio">Tesoriere</dt><dd class="font-semibold text-right">Donato Catalano</dd></div>
+                        <div class="py-3.5">
+                            <dt class="text-grigio">Consiglieri</dt>
+                            <dd class="font-semibold mt-1 leading-relaxed">Eliseo Francescone, Salvatore Luccarelli, Lucia Patronelli, Salvatore Patronelli, Ciro Cordella</dd>
                         </div>
                     </dl>
-
-                    <a href="docs/Statuto.pdf" target="_blank" rel="noopener noreferrer" class="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-cobalto hover:bg-cobalto-dark text-white font-semibold text-sm transition-all">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        <span>Statuto (PDF)</span>
-                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
+
+        <!-- 3. LE 6 SEZIONI OPERATIVE -->
+        <section id="pilastri" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-mare">Le 6 sezioni operative</h2>
+            <p class="mt-4 text-lg text-grigio max-w-2xl">I gruppi di lavoro tematici in cui soci ed enti collaborano sul territorio.</p>
+
+            <ol class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-16">
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">01</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Patrimonio Storico, Artistico e Archeologico</h3>
+                        <p class="mt-3 leading-relaxed">Tutela e promozione di beni monumentali e chiese rupestri; mostre e residenze incrociate per artisti del Mediterraneo; studi sulle radici culturali comuni tra Puglia e culture mediterranee.</p>
+                    </div>
+                </li>
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">02</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Artigianato, Ceramica e Design</h3>
+                        <p class="mt-3 leading-relaxed">Promozione del Quartiere delle Ceramiche e ricandidatura a Patrimonio Immateriale UNESCO; salvaguardia degli antichi mestieri, residenze per designer e corsi di ceramica per l’inclusione di fasce vulnerabili e migranti.</p>
+                    </div>
+                </li>
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">03</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Paesaggio, Urbanistica e Sostenibilità</h3>
+                        <p class="mt-3 leading-relaxed">Studio e tutela dell’architettura rurale (muretti a secco, masserie, frantoi ipogei) e dei siti rupestri; difesa del verde pubblico, urbanistica partecipata, arte pubblica nel centro storico e transizione ecologica.</p>
+                    </div>
+                </li>
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">04</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Agricoltura, Enogastronomia e Dieta Mediterranea</h3>
+                        <p class="mt-3 leading-relaxed">Valorizzazione delle produzioni tipiche locali (uva, olio, vino) abbinate alla ceramica d’uso alimentare; diffusione della Dieta Mediterranea come modello sostenibile, turismo rurale e Gruppi di Acquisto Solidale.</p>
+                    </div>
+                </li>
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">05</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Dialogo Interculturale e Giovani</h3>
+                        <p class="mt-3 leading-relaxed">Monitoraggio e gestione di scambi giovanili (Erasmus+ e Corpo Europeo di Solidarietà), progetti nelle scuole, hub per reti su pace, diritti umani e dialogo interreligioso, laboratori multimediali sulle migrazioni.</p>
+                    </div>
+                </li>
+                <li class="py-8 border-t border-filo flex gap-4 sm:gap-6">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-scuro leading-none lining-nums w-10 sm:w-14 shrink-0" aria-hidden="true">06</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-mare">Salute e Benessere nel Mediterraneo</h3>
+                        <p class="mt-3 leading-relaxed">Divulgazione scientifica sui benefici della Dieta Mediterranea; giornate di screening gratuito e corsi BLSD; sportelli di orientamento sociosanitario per migranti e fasce deboli; prevenzione per ceramisti e agricoltori.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
+
+        <!-- 4. AGGIORNAMENTI -->
+        <section id="progetti" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-mare">Aggiornamenti</h2>
+            <ol class="mt-10 border-b border-filo">
+                <li class="py-6 border-t border-filo grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-1">
+                    <p class="text-grigio font-medium">25 ottobre 2026</p>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-mare">Nasce l’Associazione</h3>
+                        <p class="mt-1">Assemblea costituente all’Antico Convento dei Cappuccini con 23 soci fondatori.</p>
+                    </div>
+                </li>
+                <li class="py-6 border-t border-filo grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-1">
+                    <p class="text-grigio font-medium">Novembre 2026</p>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-mare">Al via le sezioni operative</h3>
+                        <p class="mt-1">I sei gruppi di lavoro iniziano le attività sul territorio.</p>
+                    </div>
+                </li>
+                <li class="py-6 border-t border-filo grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-1">
+                    <p class="text-ulivo font-semibold">In corso</p>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-mare">Adesioni aperte</h3>
+                        <p class="mt-1">Cittadini ed enti possono chiedere di associarsi. <a href="#partecipa" class="font-semibold text-mare underline underline-offset-4">Come aderire</a></p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 5. PARTECIPA -->
+        <section id="partecipa" class="su-scuro bg-notte text-white py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold">Diventa socio</h2>
+                    <p class="mt-5 text-lg text-white/85 leading-relaxed">
+                        Possono aderire tutti i cittadini (i minorenni con la firma di un genitore) e gli enti senza scopo di lucro.
+                    </p>
+                    <ol class="mt-8 space-y-4 text-lg">
+                        <li class="flex gap-4"><span class="font-serif text-xl font-bold text-sole lining-nums w-6 shrink-0">1</span><span>Invia la richiesta con il modulo.</span></li>
+                        <li class="flex gap-4"><span class="font-serif text-xl font-bold text-sole lining-nums w-6 shrink-0">2</span><span>Il Consiglio Direttivo risponde entro 60 giorni.</span></li>
+                        <li class="flex gap-4"><span class="font-serif text-xl font-bold text-sole lining-nums w-6 shrink-0">3</span><span>Dopo l’ammissione versi la quota annuale.</span></li>
+                    </ol>
+                    <p class="mt-8 text-white/75">Sei un ente e vuoi proporre una collaborazione? Usa lo stesso modulo.</p>
+                </div>
+
+                <!-- Modulo: compone il messaggio per WhatsApp o email, nessun dato salvato -->
+                <form id="modulo" class="lg:col-span-7 bg-calce text-inchiostro rounded-box p-6 sm:p-9 shadow-xl space-y-7" novalidate>
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-mare">Invia la tua richiesta</h3>
+                        <p class="mt-1 text-grigio">Il messaggio si apre già compilato su WhatsApp o nella tua email.</p>
+                    </div>
+
+                    <fieldset>
+                        <legend class="font-semibold mb-3">Tipo di richiesta</legend>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-3 px-4 py-3 rounded-lg border border-filo bg-white cursor-pointer has-[:checked]:border-mare has-[:checked]:bg-mare/5">
+                                <input type="radio" name="contributo" value="Domanda di ammissione come socio" class="w-5 h-5" checked>
+                                <span>Diventare socio</span>
+                            </label>
+                            <label class="flex items-center gap-3 px-4 py-3 rounded-lg border border-filo bg-white cursor-pointer has-[:checked]:border-mare has-[:checked]:bg-mare/5">
+                                <input type="radio" name="contributo" value="Disponibilità come volontario" class="w-5 h-5">
+                                <span>Fare volontariato</span>
+                            </label>
+                            <label class="flex items-center gap-3 px-4 py-3 rounded-lg border border-filo bg-white cursor-pointer has-[:checked]:border-mare has-[:checked]:bg-mare/5">
+                                <input type="radio" name="contributo" value="Richiesta di informazioni" class="w-5 h-5">
+                                <span>Informazioni</span>
+                            </label>
+                            <label class="flex items-center gap-3 px-4 py-3 rounded-lg border border-filo bg-white cursor-pointer has-[:checked]:border-mare has-[:checked]:bg-mare/5">
+                                <input type="radio" name="contributo" value="Collaborazione tra enti" class="w-5 h-5">
+                                <span>Collaborazione tra enti</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="font-semibold mb-3">Sezioni di interesse <span class="font-normal text-grigio">(fino a 2, facoltativo)</span></legend>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Patrimonio Storico, Artistico e Archeologico" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Patrimonio Storico, Artistico e Archeologico</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Artigianato, Ceramica e Design" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Artigianato, Ceramica e Design</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Paesaggio, Urbanistica e Sostenibilità" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Paesaggio, Urbanistica e Sostenibilità</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Agricoltura, Enogastronomia e Dieta Mediterranea" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Agricoltura, Enogastronomia e Dieta Mediterranea</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Dialogo Interculturale e Giovani" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Dialogo Interculturale e Giovani</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sezione" value="Salute e Benessere nel Mediterraneo" class="sezione-checkbox w-5 h-5 mt-0.5 shrink-0"><span>Salute e Benessere nel Mediterraneo</span></label>
+                        </div>
+                        <p id="sezioni-avviso" class="mt-2 text-sm text-terracotta-scuro" aria-live="polite"></p>
+                    </fieldset>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="nome" class="block font-semibold mb-1.5">Nome e cognome (o ente)</label>
+                            <input type="text" id="nome" name="nome" autocomplete="name" class="w-full px-4 py-3 rounded-lg bg-white border border-filo text-base">
+                        </div>
+                        <div>
+                            <label for="contatto" class="block font-semibold mb-1.5">Recapito <span class="font-normal text-grigio">(facoltativo)</span></label>
+                            <input type="text" id="contatto" name="contatto" autocomplete="tel" placeholder="Telefono o email" class="w-full px-4 py-3 rounded-lg bg-white border border-filo text-base">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="messaggio" class="block font-semibold mb-1.5">Messaggio</label>
+                        <textarea id="messaggio" name="messaggio" rows="3" class="w-full px-4 py-3 rounded-lg bg-white border border-filo text-base"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="whatsapp-submit-btn" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-ulivo hover:bg-inchiostro text-white font-semibold transition-colors">
+                            <svg class="w-5 h-5" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                            Invia su WhatsApp
+                        </button>
+                        <button type="button" id="email-submit-btn" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-mare hover:bg-notte text-white font-semibold transition-colors">
+                            <svg class="w-5 h-5" aria-hidden="true"><use href="#i-mail"/></svg>
+                            Invia via email
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-grigio">
+                        I dati che invii sono usati solo per rispondere alla tua richiesta. <a href="privacy.html" class="underline underline-offset-2 hover:text-mare">Informativa privacy</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. CONTATTI E TRASPARENZA -->
+        <section id="dove-siamo" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-mare">Contatti e trasparenza</h2>
+
+            <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-mare">Contatti</h3>
+                    <dl class="mt-4 divide-y divide-filo border-y border-filo">
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <div>
+                                <dt class="text-sm text-grigio">Sede legale</dt>
+                                <dd class="font-semibold">Via Mannara n. 8, 74023 Grottaglie (TA)</dd>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Mannara+8+74023+Grottaglie+TA" target="_blank" rel="noopener noreferrer" class="shrink-0 py-2 text-sm font-semibold text-mare underline underline-offset-4">Mappa</a>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <div>
+                                <dt class="text-sm text-grigio">Telefono e WhatsApp</dt>
+                                <dd><a href="tel:+393522770187" class="font-semibold hover:text-mare">+39 352 2770187</a></dd>
+                            </div>
+                            <a href="https://wa.me/393522770187" target="_blank" rel="noopener noreferrer" class="shrink-0 py-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ulivo underline underline-offset-4">
+                                <svg class="w-4 h-4" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat
+                            </a>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <dt class="text-sm text-grigio">Email</dt>
+                                <dd><a href="mailto:grottaglie.euromedaps@gmail.com" class="font-semibold hover:text-mare break-all">grottaglie.euromedaps@gmail.com</a></dd>
+                            </div>
+                            <button type="button" data-copia="grottaglie.euromedaps@gmail.com" data-msg="Email copiata" class="shrink-0 py-2 text-sm font-semibold text-mare underline underline-offset-4">Copia</button>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <dt class="text-sm text-grigio">PEC</dt>
+                                <dd><a href="mailto:grottaglie.euromedaps@sicurezzapostale.it" class="font-semibold hover:text-mare break-all">grottaglie.euromedaps@sicurezzapostale.it</a></dd>
+                            </div>
+                            <button type="button" data-copia="grottaglie.euromedaps@sicurezzapostale.it" data-msg="PEC copiata" class="shrink-0 py-2 text-sm font-semibold text-mare underline underline-offset-4">Copia</button>
+                        </div>
+                    </dl>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-mare">Trasparenza</h3>
+                    <dl class="mt-4 divide-y divide-filo border-y border-filo">
+                        <div class="py-4">
+                            <dt class="text-sm text-grigio">Qualifica</dt>
+                            <dd class="font-semibold">APS – Ente del Terzo Settore (D.Lgs. 117/2017)</dd>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <div>
+                                <dt class="text-sm text-grigio">Codice fiscale</dt>
+                                <dd class="font-semibold tabular-nums">90294170734</dd>
+                            </div>
+                            <button type="button" data-copia="90294170734" data-msg="Codice fiscale copiato" class="shrink-0 py-2 text-sm font-semibold text-mare underline underline-offset-4">Copia</button>
+                        </div>
+                        <div class="py-4">
+                            <dt class="text-sm text-grigio">Iscrizione RUNTS</dt>
+                            <dd class="font-semibold">Sezione APS, rep. n. 184946 (30 ottobre 2026)</dd>
+                        </div>
+                        <div class="py-4">
+                            <dt class="text-sm text-grigio">Registrazione atto costitutivo</dt>
+                            <dd class="font-semibold">Agenzia delle Entrate di Taranto, 3 novembre 2026, serie 3 n. 1160</dd>
+                        </div>
+                        <div class="py-4">
+                            <dt class="text-sm text-grigio">Statuto</dt>
+                            <dd><a href="docs/Statuto.pdf" class="font-semibold text-mare underline underline-offset-4">Scarica lo statuto (PDF, 37 pagine)</a></dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="bg-cobalto-dark text-blue-200/80 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-center md:text-left">
+    <footer class="su-scuro bg-notte text-white/75 py-10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-center md:text-left">
             <div class="flex items-center gap-3">
                 <img src="assets/logo/emblema-negativo.svg" alt="" width="219" height="206" class="h-12 w-auto" loading="lazy">
                 <div>
-                    <p class="font-serif font-bold text-white leading-tight">Grottaglie Città Euromediterranea APS</p>
+                    <p class="font-serif font-bold text-white text-base leading-tight">Grottaglie Città Euromediterranea APS</p>
                     <!-- Estremi obbligatori nelle comunicazioni al pubblico (art. 23 Statuto) -->
-                    <p class="text-xs">C.F. 90294170734 • RUNTS rep. n. 184946</p>
+                    <p>C.F. 90294170734 • RUNTS rep. n. 184946</p>
                 </div>
             </div>
-            <p class="text-xs">
-                © <span id="current-year">2026</span> •
-                <a href="privacy.html" class="hover:text-white underline-offset-2 hover:underline">Privacy</a>
-            </p>
+            <p>© <span id="current-year">2026</span> • <a href="privacy.html" class="underline underline-offset-2 hover:text-white">Privacy</a></p>
         </div>
     </footer>
 
-    <!-- Toast Notification per copia dati (sostituisce alert) -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-stone-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3 text-sm font-medium">
-            <i class="fa-solid fa-circle-check text-ulivo-light text-base"></i>
-            <span id="toast-message">Copiato negli appunti!</span>
-        </div>
-    </div>
+    <!-- Avviso breve (copia negli appunti) -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-inchiostro text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
-    <!-- JavaScript per Interattività -->
     <script>
-        // Aggiorna anno corrente nel footer
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // 1. Gestione Menu Mobile
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = mobileMenuBtn.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            } else {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            }
+        // Menu mobile
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        function setMenu(open) {
+            menu.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.querySelector('.icona-apri').classList.toggle('hidden', open);
+            menuBtn.querySelector('.icona-chiudi').classList.toggle('hidden', !open);
+        }
+        menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); menuBtn.focus(); }
         });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuBtn.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
-            });
-        });
+        // Avviso breve
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        }
 
-        // 2. Animazioni allo scroll (Intersection Observer)
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // 3. Limite massimo di 2 Sezioni Operative selezionabili
-        const sezioneCheckboxes = document.querySelectorAll('.sezione-checkbox');
-        sezioneCheckboxes.forEach(cb => {
+        // Massimo 2 sezioni
+        const avviso = document.getElementById('sezioni-avviso');
+        document.querySelectorAll('.sezione-checkbox').forEach(cb => {
             cb.addEventListener('change', () => {
-                const checked = document.querySelectorAll('.sezione-checkbox:checked');
-                if (checked.length > 2) {
+                if (document.querySelectorAll('.sezione-checkbox:checked').length > 2) {
                     cb.checked = false;
-                    showToast('Puoi scegliere al massimo 2 Sezioni Operative.');
+                    avviso.textContent = 'Puoi scegliere al massimo 2 sezioni.';
+                } else {
+                    avviso.textContent = '';
                 }
             });
         });
 
-        // 4. Invio diretto su WhatsApp o Email (senza form lato server)
-        const waDirectBtn = document.getElementById('whatsapp-submit-btn');
-        const emailDirectBtn = document.getElementById('email-submit-btn');
-
+        // Invio diretto su WhatsApp o email (nessun dato passa dal sito)
         function buildContactPayload() {
             const contributo = document.querySelector('input[name="contributo"]:checked').value;
             const sezioni = Array.from(document.querySelectorAll('.sezione-checkbox:checked')).map(el => el.value);
@@ -755,54 +476,35 @@
             let testo = `Buongiorno Grottaglie Città Euromediterranea APS,\n`;
             testo += `Nome / Ente: ${nome}\n`;
             testo += `Richiesta: ${contributo}\n`;
-            if (sezioni.length > 0) testo += `Sezioni Operative di interesse: ${sezioni.join(', ')}\n`;
+            if (sezioni.length > 0) testo += `Sezioni di interesse: ${sezioni.join(', ')}\n`;
             if (contatto) testo += `Recapito: ${contatto}\n`;
             testo += `Messaggio: ${messaggio}`;
 
-            return {
-                subject: `${contributo} - ${nome}`,
-                body: testo
-            };
+            return { subject: `${contributo} - ${nome}`, body: testo };
         }
 
-        waDirectBtn.addEventListener('click', () => {
+        document.getElementById('whatsapp-submit-btn').addEventListener('click', () => {
             const { body } = buildContactPayload();
             window.open(`https://wa.me/393522770187?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
         });
 
-        emailDirectBtn.addEventListener('click', () => {
+        document.getElementById('email-submit-btn').addEventListener('click', () => {
             const { subject, body } = buildContactPayload();
             window.location.href = `mailto:grottaglie.euromedaps@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
 
-        // 5. Funzione di utilità per toast e copia dati negli appunti
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
-
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        function copyToClipboard(text, message) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => showToast(message));
-                return;
-            }
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(message);
-        }
+        // Copia negli appunti
+        document.querySelectorAll('[data-copia]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const done = () => showToast(btn.dataset.msg);
+                const fail = () => showToast('Copia non riuscita: seleziona il testo a mano.');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(btn.dataset.copia).then(done, fail);
+                } else {
+                    fail();
+                }
+            });
+        });
     </script>
 </body>
 </html>

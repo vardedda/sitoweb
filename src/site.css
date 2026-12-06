@@ -1,0 +1,79 @@
+/* Sorgente del CSS del sito. Dopo ogni modifica a questo file o all'HTML:
+   npm run build:css   ->   assets/css/site.css (file pubblicato) */
+@import "tailwindcss";
+@source "../index.html";
+@source "../privacy.html";
+
+/* Caratteri ospitati sul sito (SIL Open Font License) */
+@font-face {
+    font-family: "Playfair Display";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Playfair Display";
+    font-style: italic;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/playfair-display-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Token: i colori sono quelli dell'emblema */
+@theme {
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+    --color-calce: #FAF8F5;        /* fondo */
+    --color-calce-dark: #F2EDE4;   /* fondo alternato */
+    --color-mare: #014C86;         /* testo titoli, link */
+    --color-notte: #0B2F55;        /* fasce scure */
+    --color-terracotta: #CC4C16;   /* azione principale (sfondo pulsante) */
+    --color-terracotta-scuro: #A93C10; /* terracotta per testo e hover */
+    --color-ulivo: #606830;        /* WhatsApp */
+    --color-sole: #F3A423;         /* accento solo su fondo scuro */
+    --color-inchiostro: #292524;   /* testo */
+    --color-grigio: #57534E;       /* testo secondario */
+    --color-filo: #E2DCD2;         /* filetti */
+
+    --radius-box: 0.75rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        color-scheme: light;
+        accent-color: var(--color-mare);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+    ::selection { background: var(--color-terracotta); color: #fff; }
+    :focus-visible {
+        outline: 2px solid var(--color-mare);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+    .su-scuro :focus-visible { outline-color: var(--color-sole); }
+    [id] { scroll-margin-top: 6rem; }
+}
+
+@layer components {
+    /* Firma: l'onda dell'emblema, solo come separatore tra sezioni */
+    .onda {
+        display: block;
+        width: 5rem;
+        height: 1rem;
+        margin-inline: auto;
+        color: var(--color-mare);
+    }
+}
