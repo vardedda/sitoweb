@@ -1,7 +1,8 @@
 // Configurazione Cloudflare Workers del sito (worker "sitoweb").
 // - I file statici della cartella principale sono il sito, esclusi quelli in .assetsignore.
 // - worker/index.js risponde solo a /api/pillola (Pillola del giorno); per il resto serve i file statici.
-// - La pillola è salvata nel namespace KV collegato come PILLOLA.
+// - La pillola è salvata nel namespace KV collegato come PILLOLA. Senza "id", al primo deploy
+//   Cloudflare crea il namespace da solo; si può poi aggiungere qui il suo id per fissarlo.
 {
   "name": "sitoweb",
   "main": "worker/index.js",
@@ -9,6 +10,6 @@
   "observability": { "enabled": true },
   "assets": { "directory": ".", "binding": "ASSETS" },
   "kv_namespaces": [
-    { "binding": "PILLOLA", "id": "ID_DEL_NAMESPACE_KV" }
+    { "binding": "PILLOLA" }
   ]
 }
