@@ -35,6 +35,7 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 1. `git pull` per partire dall'ultima versione.
 2. `git status` deve risultare pulito. Se ci sono modifiche non tue, **non toccarle e non includerle nel commit**: chiedi.
 3. Fai solo ciò che è stato chiesto. Niente riscritture, riordini o "miglioramenti" non richiesti.
+4. Sul repository lavorano più persone. Leggi gli ultimi commit (`git log --oneline -10`). Se la richiesta annulla un commit recente di un'altra persona, per esempio rimette ciò che ha tolto, fallo presente e chiedi conferma prima di procedere.
 
 ## 3. Durante la modifica
 
@@ -61,6 +62,12 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 
   Per controllare, cerca il nome della funzione con `grep -ri nome .` escludendo `node_modules`.
 - **Segreti:** mai password, chiavi o token nel codice o nel repository. Mai dati personali che non siano già pubblici sul sito.
+- **Niente segnaposto nei commit:** valori come `ID_DEL_NAMESPACE_KV`, `TODO`, `xxx` o `inserire qui` fanno fallire il deploy o finiscono sul sito. Se ti manca un dato (un ID, un testo, un indirizzo), chiedilo e non fare commit finché non c'è.
+- **`wrangler.jsonc`:**
+  - il `name` deve restare `sitoweb`;
+  - non togliere `assets`, `main` o il binding `PILLOLA`;
+  - non inventare ID: un ID sbagliato blocca ogni deploy.
+- **Pillola, dati veri:** non pubblicare pillole di prova sul sito vero, perché sono visibili a tutti. Per verificare usa richieste che il server rifiuta, per esempio un `POST` con nome vuoto deve dare 400, oppure prova in locale. Non cancellare né svuotare il namespace KV dal pannello.
 
 ## 4. Verifiche obbligatorie prima del commit
 
@@ -84,12 +91,20 @@ Segui queste regole alla lettera. Se una regola ti sembra in conflitto con la ri
 
 ## 6. Dopo il push: controllo su Cloudflare
 
-1. Cloudflare → **Workers & Pages → sitoweb → Deployments**: il deploy del tuo commit deve risultare **riuscito**.
-   - Se è fallito, leggi il log della build, correggi e fai un nuovo commit.
-   - Il sito vecchio resta online finché un deploy non riesce.
-2. Apri https://grottaglieeuromedaps.com in una finestra anonima (o ricarica con Cmd+Shift+R) e verifica la modifica.
-3. Controlla che i file interni **non** siano visibili: per esempio https://grottaglieeuromedaps.com/AGENTS.md deve dare errore 404.
-4. Se non hai accesso a Cloudflare, dillo esplicitamente nel riepilogo invece di dichiarare il lavoro "pubblicato". La verifica del punto 2 si può fare comunque.
+Un deploy fallito **non dà nessun errore visibile**: il sito vecchio resta online come se nulla fosse. Per questo il controllo è obbligatorio.
+
+1. Aspetta 1–2 minuti, poi verifica che il sito vero sia aggiornato. Il parametro `?v=…` serve a evitare la cache:
+   ```
+   curl -s "https://grottaglieeuromedaps.com/?v=$RANDOM" | grep -c "testo che hai aggiunto o cambiato"
+   curl -s "https://grottaglieeuromedaps.com/api/pillola?v=$RANDOM"          # deve rispondere {"pillola":...} con codice 200
+   curl -s -o /dev/null -w "%{http_code}\n" https://grottaglieeuromedaps.com/AGENTS.md   # deve essere 404
+   ```
+2. Se dopo 5 minuti il sito non è aggiornato, **il deploy è fallito**:
+   - leggi il log in Cloudflare → **Workers & Pages → sitoweb → Deployments**, oppure chiedilo a chi ha accesso;
+   - correggi con un nuovo commit piccolo;
+   - non accumulare altre modifiche sopra un deploy rotto.
+3. Controlla anche a occhio, in una finestra anonima, la parte modificata, da computer e da telefono.
+4. Nel riepilogo scrivi cosa hai verificato sul sito vero. Non dichiarare il lavoro "pubblicato" se non l'hai controllato.
 
 ## 7. File da non modificare senza richiesta esplicita
 
