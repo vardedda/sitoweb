@@ -1,2 +1,9 @@
 [build]
   publish = "."
+
+# File di lavoro presenti nel repository ma da non servire sul sito
+[[redirects]]
+  from = "/.unslop-anything/*"
+  to = "/404"
+  status = 404
+  force = true
