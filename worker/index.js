@@ -5,7 +5,7 @@
 //   Dati in Cloudflare KV (binding PILLOLA, chiave "corrente"). Nessun indirizzo IP salvato.
 // - tutto il resto: i file statici del sito (binding ASSETS).
 
-export const LIMITI = { nome: 60, testo: 600, attesaSecondi: 60 };
+export const LIMITI = { nome: 60, testo: 1200, attesaSecondi: 60 };
 const CHIAVE = "corrente";
 
 const json = (status, body) =>
