@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grottaglieeuromedaps.com/sitemap.xml
