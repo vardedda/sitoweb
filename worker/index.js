@@ -5,7 +5,7 @@
 //   Dati in Cloudflare KV (binding PILLOLA, chiave "corrente"). Nessun indirizzo IP salvato.
 // - tutto il resto: i file statici del sito (binding ASSETS).
 
-export const LIMITI = { nome: 60, testo: 5000, attesaSecondi: 60 };
+export const LIMITI = { nome: 60, testo: 6000, attesaSecondi: 60 };
 const CHIAVE = "corrente";
 
 const json = (status, body) =>
@@ -52,7 +52,7 @@ export async function gestisci(req, kv, adesso = Date.now()) {
     }
     if (req.method === "POST") {
         const lunghezza = Number(req.headers.get("content-length") || 0);
-        if (lunghezza > 30000) return json(413, { errore: "Testo troppo lungo." });
+        if (lunghezza > 40000) return json(413, { errore: "Testo troppo lungo." });
         let dati;
         try { dati = await req.json(); } catch { return json(400, { errore: "Richiesta non valida." }); }
         const ultima = await kv.get(CHIAVE, { type: "json" });
