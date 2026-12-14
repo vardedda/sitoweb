@@ -66,7 +66,15 @@ export async function gestisci(req, kv, adesso = Date.now()) {
 
 export default {
     async fetch(req, env) {
-        const { pathname } = new URL(req.url);
+        const url = new URL(req.url);
+        // Canonico solo https sul dominio senza www (indicizzazione): le altre varianti vanno all'URL definitivo
+        if ((url.hostname === "grottaglieeuromedaps.com" || url.hostname === "www.grottaglieeuromedaps.com")
+            && (url.protocol !== "https:" || url.hostname.startsWith("www."))) {
+            url.protocol = "https:";
+            url.hostname = "grottaglieeuromedaps.com";
+            return Response.redirect(url.toString(), 301);
+        }
+        const { pathname } = url;
         if (pathname === "/api/pillola") {
             if (!env.PILLOLA) return json(503, { errore: "Servizio non disponibile, riprova più tardi." });
             try {
